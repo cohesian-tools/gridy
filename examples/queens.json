@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "game": "queens",
+  "level": "easy",
+  "seed": "42",
+  "problem": {
+    "rows": 7,
+    "cols": 7,
+    "cells": [
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 0
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 0
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 0
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 0
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 1
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 0
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 0
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 0
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 1
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 0
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 0
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 2
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 1
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 4
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 4
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 4
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 4
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 4
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 4
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 4
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 5
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 4
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 4
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 4
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 6
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 4
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 4
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 4
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 4
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 6
+      }
+    ],
+    "edges": [
+      {
+        "row": 0,
+        "col": 4,
+        "orientation": "vertical",
+        "boundary": "region"
+      },
+      {
+        "row": 0,
+        "col": 5,
+        "orientation": "vertical",
+        "boundary": "region"
+      },
+      {
+        "row": 1,
+        "col": 3,
+        "orientation": "horizontal",
+        "boundary": "region"
+      },
+      {
+        "row": 1,
+        "col": 3,
+        "orientation": "vertical",
+        "boundary": "region"
+      },
+      {
+        "row": 1,
+        "col": 4,
+        "orientation": "vertical",
+        "boundary": "region"
+      },
+      {
+        "row": 1,
+        "col": 5,
+        "orientation": "vertical",
+        "boundary": "region"
+      },
+      {
+        "row": 2,
+        "col": 2,
+        "orientation": "horizontal",
+        "boundary": "region"
+      },
+      {
+        "row": 2,
+        "col": 2,
+        "orientation": "vertical",
+        "boundary": "region"
+      },
+      {
+        "row": 2,
+        "col": 3,
+        "orientation": "vertical",
+        "boundary": "region"
+      },
+      {
+        "row": 2,
+        "col": 4,
+        "orientation": "vertical",
+        "boundary": "region"
+      },
+      {
+        "row": 2,
+        "col": 5,
+        "orientation": "vertical",
+        "boundary": "region"
+      },
+      {
+        "row": 3,
+        "col": 0,
+        "orientation": "horizontal",
+        "boundary": "region"
+      },
+      {
+        "row": 3,
+        "col": 1,
+        "orientation": "horizontal",
+        "boundary": "region"
+      },
+      {
+        "row": 3,
+        "col": 2,
+        "orientation": "horizontal",
+        "boundary": "region"
+      },
+      {
+        "row": 3,
+        "col": 3,
+        "orientation": "vertical",
+        "boundary": "region"
+      },
+      {
+        "row": 3,
+        "col": 4,
+        "orientation": "horizontal",
+        "boundary": "region"
+      },
+      {
+        "row": 4,
+        "col": 3,
+        "orientation": "horizontal",
+        "boundary": "region"
+      },
+      {
+        "row": 4,
+        "col": 4,
+        "orientation": "vertical",
+        "boundary": "region"
+      },
+      {
+        "row": 5,
+        "col": 0,
+        "orientation": "horizontal",
+        "boundary": "region"
+      },
+      {
+        "row": 5,
+        "col": 1,
+        "orientation": "vertical",
+        "boundary": "region"
+      },
+      {
+        "row": 5,
+        "col": 4,
+        "orientation": "vertical",
+        "boundary": "region"
+      },
+      {
+        "row": 5,
+        "col": 6,
+        "orientation": "horizontal",
+        "boundary": "region"
+      },
+      {
+        "row": 5,
+        "col": 6,
+        "orientation": "vertical",
+        "boundary": "region"
+      },
+      {
+        "row": 6,
+        "col": 0,
+        "orientation": "horizontal",
+        "boundary": "region"
+      },
+      {
+        "row": 6,
+        "col": 4,
+        "orientation": "vertical",
+        "boundary": "region"
+      },
+      {
+        "row": 6,
+        "col": 6,
+        "orientation": "vertical",
+        "boundary": "region"
+      }
+    ]
+  },
+  "solution": {
+    "rows": 7,
+    "cols": 7,
+    "cells": [
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 0
+      },
+      {
+        "value": 1,
+        "symbol": "♛",
+        "given": false,
+        "regionId": 0
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 0
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 0
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 1
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 0
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 0
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 0
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 1,
+        "symbol": "♛",
+        "given": false,
+        "regionId": 1
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 0
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 0
+      },
+      {
+        "value": 1,
+        "symbol": "♛",
+        "given": false,
+        "regionId": 2
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 1
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 4
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 4
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 4
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 1,
+        "symbol": "♛",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 4
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 4
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 4
+      },
+      {
+        "value": 1,
+        "symbol": "♛",
+        "given": false,
+        "regionId": 4
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 1,
+        "symbol": "♛",
+        "given": false,
+        "regionId": 5
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 4
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 4
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 4
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 6
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 4
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 4
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 4
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 4
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false,
+        "regionId": 3
+      },
+      {
+        "value": 1,
+        "symbol": "♛",
+        "given": false,
+        "regionId": 6
+      }
+    ],
+    "edges": [
+      {
+        "row": 0,
+        "col": 4,
+        "orientation": "vertical",
+        "boundary": "region"
+      },
+      {
+        "row": 0,
+        "col": 5,
+        "orientation": "vertical",
+        "boundary": "region"
+      },
+      {
+        "row": 1,
+        "col": 3,
+        "orientation": "horizontal",
+        "boundary": "region"
+      },
+      {
+        "row": 1,
+        "col": 3,
+        "orientation": "vertical",
+        "boundary": "region"
+      },
+      {
+        "row": 1,
+        "col": 4,
+        "orientation": "vertical",
+        "boundary": "region"
+      },
+      {
+        "row": 1,
+        "col": 5,
+        "orientation": "vertical",
+        "boundary": "region"
+      },
+      {
+        "row": 2,
+        "col": 2,
+        "orientation": "horizontal",
+        "boundary": "region"
+      },
+      {
+        "row": 2,
+        "col": 2,
+        "orientation": "vertical",
+        "boundary": "region"
+      },
+      {
+        "row": 2,
+        "col": 3,
+        "orientation": "vertical",
+        "boundary": "region"
+      },
+      {
+        "row": 2,
+        "col": 4,
+        "orientation": "vertical",
+        "boundary": "region"
+      },
+      {
+        "row": 2,
+        "col": 5,
+        "orientation": "vertical",
+        "boundary": "region"
+      },
+      {
+        "row": 3,
+        "col": 0,
+        "orientation": "horizontal",
+        "boundary": "region"
+      },
+      {
+        "row": 3,
+        "col": 1,
+        "orientation": "horizontal",
+        "boundary": "region"
+      },
+      {
+        "row": 3,
+        "col": 2,
+        "orientation": "horizontal",
+        "boundary": "region"
+      },
+      {
+        "row": 3,
+        "col": 3,
+        "orientation": "vertical",
+        "boundary": "region"
+      },
+      {
+        "row": 3,
+        "col": 4,
+        "orientation": "horizontal",
+        "boundary": "region"
+      },
+      {
+        "row": 4,
+        "col": 3,
+        "orientation": "horizontal",
+        "boundary": "region"
+      },
+      {
+        "row": 4,
+        "col": 4,
+        "orientation": "vertical",
+        "boundary": "region"
+      },
+      {
+        "row": 5,
+        "col": 0,
+        "orientation": "horizontal",
+        "boundary": "region"
+      },
+      {
+        "row": 5,
+        "col": 1,
+        "orientation": "vertical",
+        "boundary": "region"
+      },
+      {
+        "row": 5,
+        "col": 4,
+        "orientation": "vertical",
+        "boundary": "region"
+      },
+      {
+        "row": 5,
+        "col": 6,
+        "orientation": "horizontal",
+        "boundary": "region"
+      },
+      {
+        "row": 5,
+        "col": 6,
+        "orientation": "vertical",
+        "boundary": "region"
+      },
+      {
+        "row": 6,
+        "col": 0,
+        "orientation": "horizontal",
+        "boundary": "region"
+      },
+      {
+        "row": 6,
+        "col": 4,
+        "orientation": "vertical",
+        "boundary": "region"
+      },
+      {
+        "row": 6,
+        "col": 6,
+        "orientation": "vertical",
+        "boundary": "region"
+      }
+    ]
+  }
+}

@@ -1,0 +1,478 @@
+{
+  "schemaVersion": 1,
+  "game": "tango",
+  "level": "easy",
+  "seed": "42",
+  "problem": {
+    "rows": 6,
+    "cols": 6,
+    "cells": [
+      {
+        "value": -1,
+        "symbol": "○",
+        "given": true
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 1,
+        "symbol": "●",
+        "given": true
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 1,
+        "symbol": "●",
+        "given": true
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 1,
+        "symbol": "●",
+        "given": true
+      },
+      {
+        "value": 1,
+        "symbol": "●",
+        "given": true
+      },
+      {
+        "value": -1,
+        "symbol": "○",
+        "given": true
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      }
+    ],
+    "edges": [
+      {
+        "row": 1,
+        "col": 1,
+        "orientation": "horizontal",
+        "relation": "equal"
+      },
+      {
+        "row": 2,
+        "col": 2,
+        "orientation": "vertical",
+        "relation": "equal"
+      },
+      {
+        "row": 5,
+        "col": 1,
+        "orientation": "horizontal",
+        "relation": "equal"
+      },
+      {
+        "row": 2,
+        "col": 0,
+        "orientation": "horizontal",
+        "relation": "equal"
+      },
+      {
+        "row": 0,
+        "col": 5,
+        "orientation": "vertical",
+        "relation": "unequal"
+      },
+      {
+        "row": 2,
+        "col": 3,
+        "orientation": "vertical",
+        "relation": "unequal"
+      },
+      {
+        "row": 5,
+        "col": 4,
+        "orientation": "vertical",
+        "relation": "unequal"
+      },
+      {
+        "row": 1,
+        "col": 0,
+        "orientation": "horizontal",
+        "relation": "unequal"
+      }
+    ]
+  },
+  "solution": {
+    "rows": 6,
+    "cols": 6,
+    "cells": [
+      {
+        "value": -1,
+        "symbol": "○",
+        "given": true
+      },
+      {
+        "value": 1,
+        "symbol": "●",
+        "given": false
+      },
+      {
+        "value": 1,
+        "symbol": "●",
+        "given": true
+      },
+      {
+        "value": -1,
+        "symbol": "○",
+        "given": false
+      },
+      {
+        "value": 1,
+        "symbol": "●",
+        "given": true
+      },
+      {
+        "value": -1,
+        "symbol": "○",
+        "given": false
+      },
+      {
+        "value": 1,
+        "symbol": "●",
+        "given": false
+      },
+      {
+        "value": 1,
+        "symbol": "●",
+        "given": false
+      },
+      {
+        "value": -1,
+        "symbol": "○",
+        "given": false
+      },
+      {
+        "value": -1,
+        "symbol": "○",
+        "given": false
+      },
+      {
+        "value": 1,
+        "symbol": "●",
+        "given": false
+      },
+      {
+        "value": -1,
+        "symbol": "○",
+        "given": false
+      },
+      {
+        "value": 1,
+        "symbol": "●",
+        "given": false
+      },
+      {
+        "value": -1,
+        "symbol": "○",
+        "given": false
+      },
+      {
+        "value": -1,
+        "symbol": "○",
+        "given": false
+      },
+      {
+        "value": 1,
+        "symbol": "●",
+        "given": false
+      },
+      {
+        "value": -1,
+        "symbol": "○",
+        "given": false
+      },
+      {
+        "value": 1,
+        "symbol": "●",
+        "given": false
+      },
+      {
+        "value": -1,
+        "symbol": "○",
+        "given": false
+      },
+      {
+        "value": 1,
+        "symbol": "●",
+        "given": false
+      },
+      {
+        "value": 1,
+        "symbol": "●",
+        "given": false
+      },
+      {
+        "value": -1,
+        "symbol": "○",
+        "given": false
+      },
+      {
+        "value": -1,
+        "symbol": "○",
+        "given": false
+      },
+      {
+        "value": 1,
+        "symbol": "●",
+        "given": true
+      },
+      {
+        "value": 1,
+        "symbol": "●",
+        "given": true
+      },
+      {
+        "value": -1,
+        "symbol": "○",
+        "given": true
+      },
+      {
+        "value": -1,
+        "symbol": "○",
+        "given": false
+      },
+      {
+        "value": 1,
+        "symbol": "●",
+        "given": false
+      },
+      {
+        "value": 1,
+        "symbol": "●",
+        "given": false
+      },
+      {
+        "value": -1,
+        "symbol": "○",
+        "given": false
+      },
+      {
+        "value": -1,
+        "symbol": "○",
+        "given": false
+      },
+      {
+        "value": -1,
+        "symbol": "○",
+        "given": false
+      },
+      {
+        "value": 1,
+        "symbol": "●",
+        "given": false
+      },
+      {
+        "value": 1,
+        "symbol": "●",
+        "given": false
+      },
+      {
+        "value": -1,
+        "symbol": "○",
+        "given": false
+      },
+      {
+        "value": 1,
+        "symbol": "●",
+        "given": false
+      }
+    ],
+    "edges": [
+      {
+        "row": 1,
+        "col": 1,
+        "orientation": "horizontal",
+        "relation": "equal"
+      },
+      {
+        "row": 2,
+        "col": 2,
+        "orientation": "vertical",
+        "relation": "equal"
+      },
+      {
+        "row": 5,
+        "col": 1,
+        "orientation": "horizontal",
+        "relation": "equal"
+      },
+      {
+        "row": 2,
+        "col": 0,
+        "orientation": "horizontal",
+        "relation": "equal"
+      },
+      {
+        "row": 0,
+        "col": 5,
+        "orientation": "vertical",
+        "relation": "unequal"
+      },
+      {
+        "row": 2,
+        "col": 3,
+        "orientation": "vertical",
+        "relation": "unequal"
+      },
+      {
+        "row": 5,
+        "col": 4,
+        "orientation": "vertical",
+        "relation": "unequal"
+      },
+      {
+        "row": 1,
+        "col": 0,
+        "orientation": "horizontal",
+        "relation": "unequal"
+      }
+    ]
+  }
+}

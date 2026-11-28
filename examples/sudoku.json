@@ -1,0 +1,1264 @@
+{
+  "schemaVersion": 1,
+  "game": "sudoku",
+  "level": "easy",
+  "seed": "42",
+  "problem": {
+    "rows": 9,
+    "cols": 9,
+    "cells": [
+      {
+        "value": 4,
+        "symbol": "4",
+        "given": true
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 1,
+        "symbol": "1",
+        "given": true
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 5,
+        "symbol": "5",
+        "given": true
+      },
+      {
+        "value": 6,
+        "symbol": "6",
+        "given": true
+      },
+      {
+        "value": 7,
+        "symbol": "7",
+        "given": true
+      },
+      {
+        "value": 9,
+        "symbol": "9",
+        "given": true
+      },
+      {
+        "value": 5,
+        "symbol": "5",
+        "given": true
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 7,
+        "symbol": "7",
+        "given": true
+      },
+      {
+        "value": 1,
+        "symbol": "1",
+        "given": true
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 2,
+        "symbol": "2",
+        "given": true
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 8,
+        "symbol": "8",
+        "given": true
+      },
+      {
+        "value": 7,
+        "symbol": "7",
+        "given": true
+      },
+      {
+        "value": 8,
+        "symbol": "8",
+        "given": true
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 4,
+        "symbol": "4",
+        "given": true
+      },
+      {
+        "value": 9,
+        "symbol": "9",
+        "given": true
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 1,
+        "symbol": "1",
+        "given": true
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 3,
+        "symbol": "3",
+        "given": true
+      },
+      {
+        "value": 2,
+        "symbol": "2",
+        "given": true
+      },
+      {
+        "value": 9,
+        "symbol": "9",
+        "given": true
+      },
+      {
+        "value": 5,
+        "symbol": "5",
+        "given": true
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 3,
+        "symbol": "3",
+        "given": true
+      },
+      {
+        "value": 9,
+        "symbol": "9",
+        "given": true
+      },
+      {
+        "value": 4,
+        "symbol": "4",
+        "given": true
+      },
+      {
+        "value": 6,
+        "symbol": "6",
+        "given": true
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 1,
+        "symbol": "1",
+        "given": true
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 1,
+        "symbol": "1",
+        "given": true
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 7,
+        "symbol": "7",
+        "given": true
+      },
+      {
+        "value": 6,
+        "symbol": "6",
+        "given": true
+      },
+      {
+        "value": 3,
+        "symbol": "3",
+        "given": true
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 4,
+        "symbol": "4",
+        "given": true
+      },
+      {
+        "value": 3,
+        "symbol": "3",
+        "given": true
+      },
+      {
+        "value": 9,
+        "symbol": "9",
+        "given": true
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 5,
+        "symbol": "5",
+        "given": true
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 9,
+        "symbol": "9",
+        "given": true
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 4,
+        "symbol": "4",
+        "given": true
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 8,
+        "symbol": "8",
+        "given": true
+      },
+      {
+        "value": 7,
+        "symbol": "7",
+        "given": true
+      },
+      {
+        "value": 2,
+        "symbol": "2",
+        "given": true
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      },
+      {
+        "value": 4,
+        "symbol": "4",
+        "given": true
+      },
+      {
+        "value": 9,
+        "symbol": "9",
+        "given": true
+      },
+      {
+        "value": 0,
+        "symbol": "",
+        "given": false
+      }
+    ],
+    "edges": [
+      {
+        "row": 3,
+        "col": 0,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 0,
+        "col": 3,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 3,
+        "col": 1,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 1,
+        "col": 3,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 3,
+        "col": 2,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 2,
+        "col": 3,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 3,
+        "col": 3,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 3,
+        "col": 3,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 3,
+        "col": 4,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 4,
+        "col": 3,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 3,
+        "col": 5,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 5,
+        "col": 3,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 3,
+        "col": 6,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 6,
+        "col": 3,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 3,
+        "col": 7,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 7,
+        "col": 3,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 3,
+        "col": 8,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 8,
+        "col": 3,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 6,
+        "col": 0,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 0,
+        "col": 6,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 6,
+        "col": 1,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 1,
+        "col": 6,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 6,
+        "col": 2,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 2,
+        "col": 6,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 6,
+        "col": 3,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 3,
+        "col": 6,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 6,
+        "col": 4,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 4,
+        "col": 6,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 6,
+        "col": 5,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 5,
+        "col": 6,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 6,
+        "col": 6,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 6,
+        "col": 6,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 6,
+        "col": 7,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 7,
+        "col": 6,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 6,
+        "col": 8,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 8,
+        "col": 6,
+        "orientation": "vertical",
+        "boundary": "box"
+      }
+    ]
+  },
+  "solution": {
+    "rows": 9,
+    "cols": 9,
+    "cells": [
+      {
+        "value": 4,
+        "symbol": "4",
+        "given": true
+      },
+      {
+        "value": 2,
+        "symbol": "2",
+        "given": false
+      },
+      {
+        "value": 1,
+        "symbol": "1",
+        "given": true
+      },
+      {
+        "value": 3,
+        "symbol": "3",
+        "given": false
+      },
+      {
+        "value": 8,
+        "symbol": "8",
+        "given": false
+      },
+      {
+        "value": 5,
+        "symbol": "5",
+        "given": true
+      },
+      {
+        "value": 6,
+        "symbol": "6",
+        "given": true
+      },
+      {
+        "value": 7,
+        "symbol": "7",
+        "given": true
+      },
+      {
+        "value": 9,
+        "symbol": "9",
+        "given": true
+      },
+      {
+        "value": 5,
+        "symbol": "5",
+        "given": true
+      },
+      {
+        "value": 3,
+        "symbol": "3",
+        "given": false
+      },
+      {
+        "value": 9,
+        "symbol": "9",
+        "given": false
+      },
+      {
+        "value": 7,
+        "symbol": "7",
+        "given": true
+      },
+      {
+        "value": 1,
+        "symbol": "1",
+        "given": true
+      },
+      {
+        "value": 6,
+        "symbol": "6",
+        "given": false
+      },
+      {
+        "value": 2,
+        "symbol": "2",
+        "given": true
+      },
+      {
+        "value": 4,
+        "symbol": "4",
+        "given": false
+      },
+      {
+        "value": 8,
+        "symbol": "8",
+        "given": true
+      },
+      {
+        "value": 7,
+        "symbol": "7",
+        "given": true
+      },
+      {
+        "value": 8,
+        "symbol": "8",
+        "given": true
+      },
+      {
+        "value": 6,
+        "symbol": "6",
+        "given": false
+      },
+      {
+        "value": 2,
+        "symbol": "2",
+        "given": false
+      },
+      {
+        "value": 4,
+        "symbol": "4",
+        "given": true
+      },
+      {
+        "value": 9,
+        "symbol": "9",
+        "given": true
+      },
+      {
+        "value": 3,
+        "symbol": "3",
+        "given": false
+      },
+      {
+        "value": 1,
+        "symbol": "1",
+        "given": true
+      },
+      {
+        "value": 5,
+        "symbol": "5",
+        "given": false
+      },
+      {
+        "value": 6,
+        "symbol": "6",
+        "given": false
+      },
+      {
+        "value": 1,
+        "symbol": "1",
+        "given": false
+      },
+      {
+        "value": 7,
+        "symbol": "7",
+        "given": false
+      },
+      {
+        "value": 8,
+        "symbol": "8",
+        "given": false
+      },
+      {
+        "value": 3,
+        "symbol": "3",
+        "given": true
+      },
+      {
+        "value": 2,
+        "symbol": "2",
+        "given": true
+      },
+      {
+        "value": 9,
+        "symbol": "9",
+        "given": true
+      },
+      {
+        "value": 5,
+        "symbol": "5",
+        "given": true
+      },
+      {
+        "value": 4,
+        "symbol": "4",
+        "given": false
+      },
+      {
+        "value": 3,
+        "symbol": "3",
+        "given": true
+      },
+      {
+        "value": 9,
+        "symbol": "9",
+        "given": true
+      },
+      {
+        "value": 4,
+        "symbol": "4",
+        "given": true
+      },
+      {
+        "value": 6,
+        "symbol": "6",
+        "given": true
+      },
+      {
+        "value": 5,
+        "symbol": "5",
+        "given": false
+      },
+      {
+        "value": 7,
+        "symbol": "7",
+        "given": false
+      },
+      {
+        "value": 1,
+        "symbol": "1",
+        "given": true
+      },
+      {
+        "value": 8,
+        "symbol": "8",
+        "given": false
+      },
+      {
+        "value": 2,
+        "symbol": "2",
+        "given": false
+      },
+      {
+        "value": 2,
+        "symbol": "2",
+        "given": false
+      },
+      {
+        "value": 5,
+        "symbol": "5",
+        "given": false
+      },
+      {
+        "value": 8,
+        "symbol": "8",
+        "given": false
+      },
+      {
+        "value": 1,
+        "symbol": "1",
+        "given": true
+      },
+      {
+        "value": 9,
+        "symbol": "9",
+        "given": false
+      },
+      {
+        "value": 4,
+        "symbol": "4",
+        "given": false
+      },
+      {
+        "value": 7,
+        "symbol": "7",
+        "given": true
+      },
+      {
+        "value": 6,
+        "symbol": "6",
+        "given": true
+      },
+      {
+        "value": 3,
+        "symbol": "3",
+        "given": true
+      },
+      {
+        "value": 1,
+        "symbol": "1",
+        "given": false
+      },
+      {
+        "value": 4,
+        "symbol": "4",
+        "given": true
+      },
+      {
+        "value": 3,
+        "symbol": "3",
+        "given": true
+      },
+      {
+        "value": 9,
+        "symbol": "9",
+        "given": true
+      },
+      {
+        "value": 7,
+        "symbol": "7",
+        "given": false
+      },
+      {
+        "value": 8,
+        "symbol": "8",
+        "given": false
+      },
+      {
+        "value": 5,
+        "symbol": "5",
+        "given": true
+      },
+      {
+        "value": 2,
+        "symbol": "2",
+        "given": false
+      },
+      {
+        "value": 6,
+        "symbol": "6",
+        "given": false
+      },
+      {
+        "value": 9,
+        "symbol": "9",
+        "given": true
+      },
+      {
+        "value": 6,
+        "symbol": "6",
+        "given": false
+      },
+      {
+        "value": 5,
+        "symbol": "5",
+        "given": false
+      },
+      {
+        "value": 4,
+        "symbol": "4",
+        "given": true
+      },
+      {
+        "value": 2,
+        "symbol": "2",
+        "given": false
+      },
+      {
+        "value": 1,
+        "symbol": "1",
+        "given": false
+      },
+      {
+        "value": 8,
+        "symbol": "8",
+        "given": false
+      },
+      {
+        "value": 3,
+        "symbol": "3",
+        "given": false
+      },
+      {
+        "value": 7,
+        "symbol": "7",
+        "given": false
+      },
+      {
+        "value": 8,
+        "symbol": "8",
+        "given": true
+      },
+      {
+        "value": 7,
+        "symbol": "7",
+        "given": true
+      },
+      {
+        "value": 2,
+        "symbol": "2",
+        "given": true
+      },
+      {
+        "value": 5,
+        "symbol": "5",
+        "given": false
+      },
+      {
+        "value": 6,
+        "symbol": "6",
+        "given": false
+      },
+      {
+        "value": 3,
+        "symbol": "3",
+        "given": false
+      },
+      {
+        "value": 4,
+        "symbol": "4",
+        "given": true
+      },
+      {
+        "value": 9,
+        "symbol": "9",
+        "given": true
+      },
+      {
+        "value": 1,
+        "symbol": "1",
+        "given": false
+      }
+    ],
+    "edges": [
+      {
+        "row": 3,
+        "col": 0,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 0,
+        "col": 3,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 3,
+        "col": 1,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 1,
+        "col": 3,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 3,
+        "col": 2,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 2,
+        "col": 3,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 3,
+        "col": 3,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 3,
+        "col": 3,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 3,
+        "col": 4,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 4,
+        "col": 3,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 3,
+        "col": 5,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 5,
+        "col": 3,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 3,
+        "col": 6,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 6,
+        "col": 3,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 3,
+        "col": 7,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 7,
+        "col": 3,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 3,
+        "col": 8,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 8,
+        "col": 3,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 6,
+        "col": 0,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 0,
+        "col": 6,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 6,
+        "col": 1,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 1,
+        "col": 6,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 6,
+        "col": 2,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 2,
+        "col": 6,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 6,
+        "col": 3,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 3,
+        "col": 6,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 6,
+        "col": 4,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 4,
+        "col": 6,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 6,
+        "col": 5,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 5,
+        "col": 6,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 6,
+        "col": 6,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 6,
+        "col": 6,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 6,
+        "col": 7,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 7,
+        "col": 6,
+        "orientation": "vertical",
+        "boundary": "box"
+      },
+      {
+        "row": 6,
+        "col": 8,
+        "orientation": "horizontal",
+        "boundary": "box"
+      },
+      {
+        "row": 8,
+        "col": 6,
+        "orientation": "vertical",
+        "boundary": "box"
+      }
+    ]
+  }
+}
