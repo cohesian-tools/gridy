@@ -105,7 +105,7 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	var seed *int64
 	var input *string
 	if command == "generate" {
-		level = flags.String("level", string(gridy.Easy), "difficulty (easy is supported)")
+		level = flags.String("level", string(gridy.Easy), "difficulty (easy or medium)")
 		flags.Func("seed", "signed 64-bit seed (optional)", func(value string) error {
 			parsed, err := strconv.ParseInt(value, 10, 64)
 			if err == nil {

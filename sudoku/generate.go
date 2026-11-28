@@ -8,22 +8,30 @@ import (
 )
 
 const (
-	easyClues   = 40
-	maxAttempts = 32
+	easyClues      = 40
+	mediumClues    = 32
+	easyAttempts   = 32
+	mediumAttempts = 256
 )
 
-// Generate supports easy puzzles with 40 clues and a full naked-single solve.
-// This is a reproducible classification heuristic for the MVP.
+// Generate supports easy puzzles solved by naked singles and medium puzzles
+// that also need hidden singles.
 func (game Game) Generate(opts gridy.GenerateOptions) (gridy.Puzzle, error) {
 	if err := opts.Level.Validate(); err != nil {
 		return gridy.Puzzle{}, err
 	}
-	if opts.Level != gridy.Easy {
+	var targetClues, attempts int
+	switch opts.Level {
+	case gridy.Easy:
+		targetClues, attempts = easyClues, easyAttempts
+	case gridy.Medium:
+		targetClues, attempts = mediumClues, mediumAttempts
+	default:
 		return gridy.Puzzle{}, fmt.Errorf("%w: %s for Sudoku", gridy.ErrUnsupportedLevel, opts.Level)
 	}
 
 	rng := rand.New(rand.NewPCG(uint64(opts.Seed), 0x9e3779b97f4a7c15))
-	for attempt := 0; attempt < maxAttempts; attempt++ {
+	for attempt := 0; attempt < attempts; attempt++ {
 		var empty, solved board
 		if empty.search(1, &solved, rng) == 0 {
 			return gridy.Puzzle{}, ErrGeneration
@@ -38,11 +46,11 @@ func (game Game) Generate(opts gridy.GenerateOptions) (gridy.Puzzle, error) {
 				continue
 			}
 			clues--
-			if clues == easyClues {
+			if clues == targetClues {
 				break
 			}
 		}
-		if clues != easyClues || !solvesBySingles(problem) {
+		if clues != targetClues || !matchesLevel(problem, opts.Level) {
 			continue
 		}
 
@@ -65,20 +73,77 @@ func (game Game) Generate(opts gridy.GenerateOptions) (gridy.Puzzle, error) {
 			Problem: problemGrid, Solution: &solutionGrid,
 		}, nil
 	}
-	return gridy.Puzzle{}, fmt.Errorf("%w: level %s, seed %d, limit %d", ErrGeneration, opts.Level, opts.Seed, maxAttempts)
+	return gridy.Puzzle{}, fmt.Errorf("%w: level %s, seed %d, limit %d", ErrGeneration, opts.Level, opts.Seed, attempts)
+}
+
+func matchesLevel(b board, level gridy.Level) bool {
+	singles := solvesBySingles(b)
+	if level == gridy.Easy {
+		return singles
+	}
+	return !singles && solvesWithSingles(b, true)
 }
 
 func solvesBySingles(b board) bool {
+	return solvesWithSingles(b, false)
+}
+
+func solvesWithSingles(b board, includeHidden bool) bool {
 	for {
 		i, candidates := b.next()
 		if i == -1 {
 			return true
 		}
-		if candidates == 0 || candidates&(candidates-1) != 0 {
+		if candidates == 0 {
 			return false
+		}
+		if candidates&(candidates-1) != 0 {
+			if !includeHidden {
+				return false
+			}
+			i, candidates = b.hiddenSingle()
+			if i < 0 {
+				return false
+			}
 		}
 		b.place(i, candidates)
 	}
+}
+
+func (b *board) hiddenSingle() (int, mask) {
+	var candidates [cellCount]mask
+	for i, digit := range b.cells {
+		if digit == 0 {
+			candidates[i] = b.candidates(i)
+		}
+	}
+	for group := 0; group < Size; group++ {
+		var row, col, box [Size]int
+		for i := 0; i < Size; i++ {
+			row[i], col[i] = group*Size+i, i*Size+group
+			boxRow := group/boxSize*boxSize + i/boxSize
+			boxCol := group%boxSize*boxSize + i%boxSize
+			box[i] = boxRow*Size + boxCol
+		}
+		for _, unit := range [3][Size]int{row, col, box} {
+			var seen, repeated mask
+			for _, i := range unit {
+				repeated |= seen & candidates[i]
+				seen |= candidates[i]
+			}
+			singles := seen &^ repeated
+			if singles == 0 {
+				continue
+			}
+			digit := singles & -singles
+			for _, i := range unit {
+				if candidates[i]&digit != 0 {
+					return i, digit
+				}
+			}
+		}
+	}
+	return -1, 0
 }
 
 func boxEdges() []gridy.Edge {

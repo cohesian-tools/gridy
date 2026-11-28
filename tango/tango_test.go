@@ -238,12 +238,34 @@ func TestGenerate(t *testing.T) {
 			t.Fatalf("seed %d: got %d givens and %v clues", seed, givens, relations)
 		}
 	}
-	for _, level := range []gridy.Level{gridy.Medium, gridy.Hard, gridy.Expert} {
+	for _, level := range []gridy.Level{gridy.Hard, gridy.Expert} {
 		if _, err := game.Generate(gridy.GenerateOptions{Level: level}); !errors.Is(err, gridy.ErrUnsupportedLevel) {
 			t.Errorf("%s: %v", level, err)
 		}
 	}
 	if _, err := game.Generate(gridy.GenerateOptions{Level: "unknown"}); !errors.Is(err, gridy.ErrLevel) {
 		t.Errorf("unknown level: %v", err)
+	}
+}
+
+func TestGenerateMedium(t *testing.T) {
+	game := Game{}
+	for _, seed := range []int64{0, 42, math.MinInt64, math.MaxInt64} {
+		opts := gridy.GenerateOptions{Level: gridy.Medium, Seed: seed}
+		puzzle, err := game.Generate(opts)
+		if err != nil {
+			t.Fatalf("seed %d: %v", seed, err)
+		}
+		again, err := game.Generate(opts)
+		if err != nil || !reflect.DeepEqual(puzzle, again) {
+			t.Fatalf("seed %d was not reproducible: %v", seed, err)
+		}
+		b, err := readBoard(puzzle.Problem)
+		if err != nil || solvesByPropagation(b) || !solvesByProbes(b) {
+			t.Fatalf("seed %d must need a single-cell contradiction probe: %v", seed, err)
+		}
+		if count, err := game.CountSolutions(puzzle.Problem); err != nil || count != 1 {
+			t.Fatalf("seed %d: CountSolutions got (%d, %v)", seed, count, err)
+		}
 	}
 }

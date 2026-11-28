@@ -8,24 +8,33 @@ import (
 )
 
 const (
-	easyGivens   = 6
-	cluesPerKind = 4
-	maxAttempts  = 64
+	easyGivens     = 6
+	mediumGivens   = 4
+	cluesPerKind   = 4
+	easyAttempts   = 64
+	mediumAttempts = 256
 )
 
-// Generate builds a unique 6×6 board with six givens and eight edge clues.
-// An easy board can be completed by constraint propagation alone.
+// Generate builds a unique 6×6 board with eight edge clues. Easy boards use
+// constraint propagation and medium boards also need a contradiction probe.
 func (game Game) Generate(opts gridy.GenerateOptions) (gridy.Puzzle, error) {
 	if err := opts.Level.Validate(); err != nil {
 		return gridy.Puzzle{}, err
 	}
-	if opts.Level != gridy.Easy {
+	var targetGivens, attempts int
+	var canDeduce func(board) bool
+	switch opts.Level {
+	case gridy.Easy:
+		targetGivens, attempts, canDeduce = easyGivens, easyAttempts, solvesByPropagation
+	case gridy.Medium:
+		targetGivens, attempts, canDeduce = mediumGivens, mediumAttempts, solvesByProbes
+	default:
 		return gridy.Puzzle{}, fmt.Errorf("%w: %s for Tango", gridy.ErrUnsupportedLevel, opts.Level)
 	}
 
 	rng := rand.New(rand.NewPCG(uint64(opts.Seed), 0x54616e676f))
 	empty := newBoard(GeneratedSize)
-	for attempt := 0; attempt < maxAttempts; attempt++ {
+	for attempt := 0; attempt < attempts; attempt++ {
 		var answer board
 		if empty.search(1, &answer, rng) == 0 {
 			break
@@ -40,17 +49,18 @@ func (game Game) Generate(opts gridy.GenerateOptions) (gridy.Puzzle, error) {
 		remaining := GeneratedSize * GeneratedSize
 		for _, i := range rng.Perm(remaining) {
 			problem.cells[i] = either
-			propagated := problem
-			if !propagated.propagate() || propagated.firstOpen() != -1 {
+			if !canDeduce(problem) {
 				problem.cells[i] = answer.cells[i]
 				continue
 			}
 			remaining--
-			if remaining == easyGivens {
+			if remaining == targetGivens {
 				break
 			}
 		}
-		if remaining != easyGivens || problem.search(2, nil, nil) != 1 {
+		if remaining != targetGivens ||
+			(opts.Level == gridy.Medium && solvesByPropagation(problem)) ||
+			problem.search(2, nil, nil) != 1 {
 			continue
 		}
 
@@ -76,7 +86,42 @@ func (game Game) Generate(opts gridy.GenerateOptions) (gridy.Puzzle, error) {
 			Problem: problemGrid, Solution: &solution,
 		}, nil
 	}
-	return gridy.Puzzle{}, fmt.Errorf("%w: level %s, seed %d, limit %d", ErrGeneration, opts.Level, opts.Seed, maxAttempts)
+	return gridy.Puzzle{}, fmt.Errorf("%w: level %s, seed %d, limit %d", ErrGeneration, opts.Level, opts.Seed, attempts)
+}
+
+func solvesByPropagation(b board) bool {
+	return b.propagate() && b.firstOpen() == -1
+}
+
+func solvesByProbes(b board) bool {
+	for b.propagate() {
+		if b.firstOpen() == -1 {
+			return true
+		}
+		if !b.forceByContradiction() {
+			return false
+		}
+	}
+	return false
+}
+
+func (b *board) forceByContradiction() bool {
+	for i, value := range b.cells[:b.size*b.size] {
+		if value != either {
+			continue
+		}
+		// Apply ordinary propagation under a single assumption. A dead
+		// end proves the opposing symbol without a recursive search.
+		for _, trial := range [2]domain{hollow, solid} {
+			candidate := *b
+			candidate.cells[i] = trial
+			if !candidate.propagate() {
+				b.cells[i] = either &^ trial
+				return true
+			}
+		}
+	}
+	return false
 }
 
 func chooseClues(answer board, rng *rand.Rand) ([]clue, bool) {

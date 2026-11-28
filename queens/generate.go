@@ -10,13 +10,13 @@ import (
 
 const maxAttempts = 1024
 
-// Generate creates a connected, uniquely solvable 7×7 puzzle with no placed
-// queens. Easy boards can be solved using single candidates in a unit.
+// Generate creates a uniquely solvable 7×7 puzzle with connected regions.
+// Medium boards need unit-based elimination in addition to single candidates.
 func (game Game) Generate(opts gridy.GenerateOptions) (gridy.Puzzle, error) {
 	if err := opts.Level.Validate(); err != nil {
 		return gridy.Puzzle{}, err
 	}
-	if opts.Level != gridy.Easy {
+	if opts.Level != gridy.Easy && opts.Level != gridy.Medium {
 		return gridy.Puzzle{}, fmt.Errorf("%w: %s for Queens", gridy.ErrUnsupportedLevel, opts.Level)
 	}
 	rng := rand.New(rand.NewPCG(uint64(opts.Seed), 0x517565656e73))
@@ -32,7 +32,7 @@ func (game Game) Generate(opts gridy.GenerateOptions) (gridy.Puzzle, error) {
 			break
 		}
 		candidate, ok := growRegions(answer, rng)
-		if !ok || !solvesBySingles(candidate) || candidate.search(2, nil, nil) != 1 {
+		if !ok || !matchesLevel(candidate, opts.Level) || candidate.search(2, nil, nil) != 1 {
 			continue
 		}
 		problem, err := makeGrid(candidate)
@@ -127,7 +127,19 @@ func chooseRegion(frontiers [GeneratedSize][]int, sizes [GeneratedSize]int, rng 
 	return -1
 }
 
+func matchesLevel(b board, level gridy.Level) bool {
+	singles := solvesBySingles(b)
+	if level == gridy.Easy {
+		return singles
+	}
+	return !singles && solvesWithElimination(b, true)
+}
+
 func solvesBySingles(b board) bool {
+	return solvesWithElimination(b, false)
+}
+
+func solvesWithElimination(b board, allowElimination bool) bool {
 	const size = GeneratedSize
 	// A 7×7 board fits in a uint64. Each unit is a mask of its member cells.
 	var units [3 * size]uint64
@@ -138,35 +150,72 @@ func solvesBySingles(b board) bool {
 		units[2*size+region] |= cell
 	}
 
+	var conflicts [size * size]uint64
+	for i := range conflicts {
+		row, col := i/size, i%size
+		conflicts[i] = units[row] | units[size+col] | units[2*size+b.regions[i]]
+		for r := max(0, row-1); r <= min(size-1, row+1); r++ {
+			for c := max(0, col-1); c <= min(size-1, col+1); c++ {
+				conflicts[i] |= 1 << (r*size + c)
+			}
+		}
+	}
+
 	open := (uint64(1) << (size * size)) - 1
 	var covered uint32
-	for placed := 0; placed < size; placed++ {
+	for placed := 0; placed < size; {
 		var single uint64
 		for unit, members := range units {
 			if covered&(1<<unit) != 0 {
 				continue
 			}
-			if options := members & open; options != 0 && options&(options-1) == 0 {
+			options := members & open
+			if options == 0 {
+				return false
+			}
+			if options&(options-1) == 0 {
 				single = options
 				break
 			}
 		}
 		if single == 0 {
-			return false
+			if !allowElimination {
+				return false
+			}
+			remaining := eliminateUnitConflicts(open, covered, units, conflicts)
+			if remaining == open {
+				return false
+			}
+			open = remaining
+			continue
 		}
 		i := bits.TrailingZeros64(single)
 		row, col := i/size, i%size
 		for _, unit := range [3]int{row, size + col, 2*size + b.regions[i]} {
-			open &^= units[unit]
 			covered |= 1 << unit
 		}
-		for r := max(0, row-1); r <= min(size-1, row+1); r++ {
-			for c := max(0, col-1); c <= min(size-1, col+1); c++ {
-				open &^= 1 << (r*size + c)
-			}
-		}
+		open &^= conflicts[i]
+		placed++
 	}
 	return true
+}
+
+func eliminateUnitConflicts(open uint64, covered uint32, units [3 * GeneratedSize]uint64, conflicts [GeneratedSize * GeneratedSize]uint64) uint64 {
+	var eliminated uint64
+	for unit, members := range units {
+		if covered&(1<<unit) != 0 {
+			continue
+		}
+		// This unit needs a queen in one of its candidates. Any cell
+		// conflicting with every candidate can be eliminated.
+		choices := members & open
+		blocked := open &^ choices
+		for remaining := choices; remaining != 0 && blocked != 0; remaining &= remaining - 1 {
+			blocked &= conflicts[bits.TrailingZeros64(remaining)]
+		}
+		eliminated |= blocked
+	}
+	return open &^ eliminated
 }
 
 func makeGrid(b board) (gridy.Grid, error) {

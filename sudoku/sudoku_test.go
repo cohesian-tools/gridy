@@ -205,7 +205,7 @@ func TestGenerate(t *testing.T) {
 			t.Fatal("generated solution shares mutable state with its problem")
 		}
 	}
-	for _, level := range []gridy.Level{gridy.Medium, gridy.Hard, gridy.Expert} {
+	for _, level := range []gridy.Level{gridy.Hard, gridy.Expert} {
 		_, err := game.Generate(gridy.GenerateOptions{Level: level})
 		if !errors.Is(err, gridy.ErrUnsupportedLevel) {
 			t.Errorf("%s: %v", level, err)
@@ -213,5 +213,27 @@ func TestGenerate(t *testing.T) {
 	}
 	if _, err := game.Generate(gridy.GenerateOptions{Level: "unknown"}); !errors.Is(err, gridy.ErrLevel) {
 		t.Errorf("unknown level: %v", err)
+	}
+}
+
+func TestGenerateMedium(t *testing.T) {
+	game := Game{}
+	for _, seed := range []int64{0, 42, math.MinInt64, math.MaxInt64} {
+		opts := gridy.GenerateOptions{Level: gridy.Medium, Seed: seed}
+		puzzle, err := game.Generate(opts)
+		if err != nil {
+			t.Fatalf("seed %d: %v", seed, err)
+		}
+		again, err := game.Generate(opts)
+		if err != nil || !reflect.DeepEqual(puzzle, again) {
+			t.Fatalf("seed %d was not reproducible: %v", seed, err)
+		}
+		b, err := readBoard(puzzle.Problem)
+		if err != nil || solvesBySingles(b) || !solvesWithSingles(b, true) {
+			t.Fatalf("seed %d must need hidden singles and solve with singles: %v", seed, err)
+		}
+		if count, err := game.CountSolutions(puzzle.Problem); err != nil || count != 1 {
+			t.Fatalf("seed %d: CountSolutions got (%d, %v)", seed, count, err)
+		}
 	}
 }

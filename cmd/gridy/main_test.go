@@ -198,3 +198,31 @@ func TestExampleMatchesSeed(t *testing.T) {
 		t.Fatal("example differs from seed 42 generation")
 	}
 }
+
+func TestCLIMedium(t *testing.T) {
+	for _, game := range []string{"sudoku", "queens", "tango"} {
+		t.Run(game, func(t *testing.T) {
+			generated := requireRun(t, []string{"generate", "--game", game, "--level", "medium", "--seed", "42"}, nil)
+			var document map[string]json.RawMessage
+			if err := json.Unmarshal(generated, &document); err != nil {
+				t.Fatal(err)
+			}
+			if string(document["level"]) != `"medium"` || len(document["solution"]) == 0 {
+				t.Fatalf("invalid medium puzzle for %s", game)
+			}
+			delete(document, "solution")
+			problem, err := json.Marshal(document)
+			if err != nil {
+				t.Fatal(err)
+			}
+			status := requireRun(t, []string{"validate", "--game", game}, problem)
+			if string(status) != "{\"valid\":true,\"unique\":true}\n" {
+				t.Fatalf("expected a unique medium puzzle, got %s", status)
+			}
+			solved := requireRun(t, []string{"solve", "--game", game}, problem)
+			if !bytes.Equal(solved, generated) {
+				t.Fatal("solving the problem did not reproduce the generated solution")
+			}
+		})
+	}
+}

@@ -79,21 +79,23 @@ return gridy.EncodePuzzle(w, puzzle, game.Symbol)
 ## Difficulty and generation
 
 The public labels are `easy`, `medium`, `hard`, and `expert`. All three generators
-support `easy` in this version. Other known levels return
+support `easy` and `medium`. Other known levels return
 `gridy.ErrUnsupportedLevel`. Unknown labels return `gridy.ErrLevel`.
 
 ### Sudoku
 
-An easy Sudoku has 40 clues and can be solved
-entirely by repeatedly filling a cell with one possible digit. That rule is a
-difficulty heuristic for Gridy. It carries no human-calibrated rating.
+An easy Sudoku has 40 clues and can be solved by repeatedly filling a cell
+with one possible digit. A medium Sudoku has 32 clues and needs at least one
+hidden single, where a digit has only one possible cell within a row, column,
+or box. Both are difficulty heuristics for Gridy.
 Solve and validate work on any standard Sudoku input.
 
 Generation uses a local PCG seeded with the supplied int64 and randomized
 backtracking to fill a board. It tries clue removals in a shuffled order, keeping
 a removal only when the solution count is one. It checks the naked-single rule
-before accepting a puzzle and allows up to 32 boards per call. Seeded output is
-reproducible for the same engine version and options.
+before accepting an easy puzzle and checks for hidden singles on medium. The
+generator allows up to 32 attempts for easy and 256 for medium. Seeded output
+is reproducible for the same engine version and options.
 
 ### Queens
 
@@ -103,10 +105,11 @@ connected. The solver accepts square boards from 4×4 through 9×9.
 
 The generator builds 7×7 puzzles with no preplaced queens. It starts with a
 legal placement and grows one connected region from each position. It keeps
-layouts with a unique solution that can be reached by repeatedly placing a
-queen in the only available cell of a row, column, or region. That rule defines
-`easy` for Queens. Generation uses a seeded local PCG and allows up to 1,024
-layout attempts per call.
+layouts with a unique solution. On easy, repeatedly placing a queen in the
+only available cell of a row, column, or region completes the puzzle. Medium
+also requires eliminating cells that conflict with every possible queen
+placement in a row, column, or region. Generation uses a seeded local PCG
+and allows up to 1,024 layout attempts per call.
 
 ### Tango
 
@@ -116,11 +119,12 @@ direction. An `equal` clue requires the two cells it separates to match. An
 `unequal` clue requires different symbols. The solver accepts 4×4, 6×6, and
 8×8 boards.
 
-The seeded generator builds 6×6 puzzles with six given cells, four equal
-clues, and four unequal clues. It accepts a layout when every blank can be
-resolved by repeatedly narrowing the legal patterns for each row and column
-and applying the edge clues. This defines `easy` for this engine. Generation
-checks uniqueness and allows up to 64 attempts.
+The seeded generator builds 6×6 puzzles with four equal and four unequal
+clues. Easy uses six given cells and solves by repeatedly narrowing row and
+column patterns and applying edge clues. Medium uses four given cells and
+needs one or more contradiction probes. A probe tests a symbol in one cell
+with the usual deductions. A contradiction proves the other symbol. Generation
+checks uniqueness and allows up to 64 attempts for easy and 256 for medium.
 
 ## Development
 
