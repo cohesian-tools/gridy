@@ -9,6 +9,9 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"os/exec"
+	"path/filepath"
+	"runtime"
 	"strconv"
 
 	"github.com/cohesian-tools/gridy"
@@ -36,7 +39,46 @@ type commandGame interface {
 }
 
 func main() {
-	os.Exit(run(os.Args[1:], os.Stdin, os.Stdout, os.Stderr))
+	os.Exit(run(commandArgs(os.Args), os.Stdin, os.Stdout, os.Stderr))
+}
+
+func commandArgs(argv []string) []string {
+	if len(argv) < 2 {
+		return nil
+	}
+	args := argv[1:]
+	if !filepath.IsAbs(args[0]) {
+		return args
+	}
+
+	// Some Termux launchers insert the binary's absolute path before the
+	// user's arguments. The Android linker can obscure os.Executable.
+	executable, _ := os.Executable()
+	if sameFile(args[0], executable) {
+		return args[1:]
+	}
+	if runtime.GOOS == "android" {
+		self := os.Getenv("TERMUX_EXEC__PROC_SELF_EXE")
+		if filepath.IsAbs(self) && sameFile(args[0], self) {
+			return args[1:]
+		}
+		if invoked, err := exec.LookPath(argv[0]); err == nil && sameFile(args[0], invoked) {
+			return args[1:]
+		}
+	}
+	return args
+}
+
+func sameFile(a, b string) bool {
+	if a == b {
+		return true
+	}
+	left, err := os.Stat(a)
+	if err != nil {
+		return false
+	}
+	right, err := os.Stat(b)
+	return err == nil && os.SameFile(left, right)
 }
 
 func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {

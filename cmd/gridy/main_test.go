@@ -161,6 +161,33 @@ func TestCLIHelp(t *testing.T) {
 	}
 }
 
+func TestExecutableArgumentFromLauncher(t *testing.T) {
+	exe, err := os.Executable()
+	if err != nil {
+		t.Fatal(err)
+	}
+	other := filepath.Join(t.TempDir(), filepath.Base(exe))
+	if err := os.WriteFile(other, nil, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		args []string
+		want []string
+	}{
+		{[]string{"gridy"}, nil},
+		{[]string{"gridy", "--help"}, []string{"--help"}},
+		{[]string{"gridy", exe, "--help"}, []string{"--help"}},
+		{[]string{"gridy", exe, "generate", "--seed", "42"}, []string{"generate", "--seed", "42"}},
+		{[]string{"gridy", other, "--help"}, []string{other, "--help"}},
+		{[]string{"gridy", "solve", "--input", exe}, []string{"solve", "--input", exe}},
+	} {
+		if args := commandArgs(tc.args); !reflect.DeepEqual(args, tc.want) {
+			t.Errorf("commandArgs(%q) = %q, want %q", tc.args, args, tc.want)
+		}
+	}
+	requireRun(t, commandArgs([]string{"gridy", exe, "--help"}), nil)
+}
+
 func TestExampleMatchesSeed(t *testing.T) {
 	example, err := os.ReadFile(filepath.Join("..", "..", "examples", "sudoku.json"))
 	if err != nil {
