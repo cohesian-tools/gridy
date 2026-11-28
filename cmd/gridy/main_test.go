@@ -135,7 +135,6 @@ func TestCLIInputFailures(t *testing.T) {
 		want  string
 	}{
 		{[]string{"generate", "--game", "unknown"}, nil, "unsupported game"},
-		{[]string{"generate", "--level", "hard"}, nil, "unsupported difficulty"},
 		{[]string{"generate", "--level", "novice"}, nil, "unknown difficulty"},
 		{[]string{"generate", "--seed", "x"}, nil, "invalid value"},
 		{[]string{"generate", "--seed", "9223372036854775808"}, nil, "value out of range"},

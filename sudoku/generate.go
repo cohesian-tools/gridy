@@ -8,14 +8,16 @@ import (
 )
 
 const (
-	easyClues      = 40
-	mediumClues    = 32
-	easyAttempts   = 32
-	mediumAttempts = 256
+	easyClues        = 40
+	mediumClues      = 32
+	hardClues        = 27
+	expertClues      = 25
+	easyAttempts     = 32
+	mediumAttempts   = 256
+	advancedAttempts = 1024
 )
 
-// Generate supports easy puzzles solved by naked singles and medium puzzles
-// that also need hidden singles.
+// Generate creates a unique puzzle at the requested deduction level.
 func (game Game) Generate(opts gridy.GenerateOptions) (gridy.Puzzle, error) {
 	if err := opts.Level.Validate(); err != nil {
 		return gridy.Puzzle{}, err
@@ -26,6 +28,10 @@ func (game Game) Generate(opts gridy.GenerateOptions) (gridy.Puzzle, error) {
 		targetClues, attempts = easyClues, easyAttempts
 	case gridy.Medium:
 		targetClues, attempts = mediumClues, mediumAttempts
+	case gridy.Hard:
+		targetClues, attempts = hardClues, advancedAttempts
+	case gridy.Expert:
+		targetClues, attempts = expertClues, advancedAttempts
 	default:
 		return gridy.Puzzle{}, fmt.Errorf("%w: %s for Sudoku", gridy.ErrUnsupportedLevel, opts.Level)
 	}
@@ -74,76 +80,6 @@ func (game Game) Generate(opts gridy.GenerateOptions) (gridy.Puzzle, error) {
 		}, nil
 	}
 	return gridy.Puzzle{}, fmt.Errorf("%w: level %s, seed %d, limit %d", ErrGeneration, opts.Level, opts.Seed, attempts)
-}
-
-func matchesLevel(b board, level gridy.Level) bool {
-	singles := solvesBySingles(b)
-	if level == gridy.Easy {
-		return singles
-	}
-	return !singles && solvesWithSingles(b, true)
-}
-
-func solvesBySingles(b board) bool {
-	return solvesWithSingles(b, false)
-}
-
-func solvesWithSingles(b board, includeHidden bool) bool {
-	for {
-		i, candidates := b.next()
-		if i == -1 {
-			return true
-		}
-		if candidates == 0 {
-			return false
-		}
-		if candidates&(candidates-1) != 0 {
-			if !includeHidden {
-				return false
-			}
-			i, candidates = b.hiddenSingle()
-			if i < 0 {
-				return false
-			}
-		}
-		b.place(i, candidates)
-	}
-}
-
-func (b *board) hiddenSingle() (int, mask) {
-	var candidates [cellCount]mask
-	for i, digit := range b.cells {
-		if digit == 0 {
-			candidates[i] = b.candidates(i)
-		}
-	}
-	for group := 0; group < Size; group++ {
-		var row, col, box [Size]int
-		for i := 0; i < Size; i++ {
-			row[i], col[i] = group*Size+i, i*Size+group
-			boxRow := group/boxSize*boxSize + i/boxSize
-			boxCol := group%boxSize*boxSize + i%boxSize
-			box[i] = boxRow*Size + boxCol
-		}
-		for _, unit := range [3][Size]int{row, col, box} {
-			var seen, repeated mask
-			for _, i := range unit {
-				repeated |= seen & candidates[i]
-				seen |= candidates[i]
-			}
-			singles := seen &^ repeated
-			if singles == 0 {
-				continue
-			}
-			digit := singles & -singles
-			for _, i := range unit {
-				if candidates[i]&digit != 0 {
-					return i, digit
-				}
-			}
-		}
-	}
-	return -1, 0
 }
 
 func boxEdges() []gridy.Edge {

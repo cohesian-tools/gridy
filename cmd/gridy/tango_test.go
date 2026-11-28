@@ -52,7 +52,6 @@ func TestTangoCLIWorkflow(t *testing.T) {
 		input []byte
 		want  string
 	}{
-		{[]string{"generate", "--game", "tango", "--level", "expert"}, nil, "unsupported difficulty"},
 		{[]string{"validate", "--game", "tango"}, bytes.Replace(puzzleJSON, []byte("○"), []byte("●"), 1), "does not match value"},
 	} {
 		code, output, diagnostic := invoke(tc.args, tc.input)

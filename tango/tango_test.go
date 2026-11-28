@@ -238,11 +238,6 @@ func TestGenerate(t *testing.T) {
 			t.Fatalf("seed %d: got %d givens and %v clues", seed, givens, relations)
 		}
 	}
-	for _, level := range []gridy.Level{gridy.Hard, gridy.Expert} {
-		if _, err := game.Generate(gridy.GenerateOptions{Level: level}); !errors.Is(err, gridy.ErrUnsupportedLevel) {
-			t.Errorf("%s: %v", level, err)
-		}
-	}
 	if _, err := game.Generate(gridy.GenerateOptions{Level: "unknown"}); !errors.Is(err, gridy.ErrLevel) {
 		t.Errorf("unknown level: %v", err)
 	}
@@ -267,5 +262,25 @@ func TestGenerateMedium(t *testing.T) {
 		if count, err := game.CountSolutions(puzzle.Problem); err != nil || count != 1 {
 			t.Fatalf("seed %d: CountSolutions got (%d, %v)", seed, count, err)
 		}
+	}
+}
+
+func TestAdvancedDifficulty(t *testing.T) {
+	game := Game{}
+	for _, level := range []gridy.Level{gridy.Hard, gridy.Expert} {
+		t.Run(string(level), func(t *testing.T) {
+			puzzle, err := game.Generate(gridy.GenerateOptions{Level: level, Seed: 42})
+			if err != nil {
+				t.Fatal(err)
+			}
+			b, err := readBoard(puzzle.Problem)
+			if err != nil {
+				t.Fatal(err)
+			}
+			solved, _, probes := b.deduce(2)
+			if !solved || probes < 1 || (probes == 1) != (level == gridy.Hard) {
+				t.Fatalf("want one nested probe for hard or several for expert, got %d (solved: %v)", probes, solved)
+			}
+		})
 	}
 }

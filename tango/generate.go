@@ -8,26 +8,29 @@ import (
 )
 
 const (
-	easyGivens     = 6
-	mediumGivens   = 4
-	cluesPerKind   = 4
-	easyAttempts   = 64
-	mediumAttempts = 256
+	easyGivens       = 6
+	mediumGivens     = 4
+	advancedGivens   = 2
+	cluesPerKind     = 4
+	easyAttempts     = 64
+	mediumAttempts   = 256
+	advancedAttempts = 2048
 )
 
-// Generate builds a unique 6×6 board with eight edge clues. Easy boards use
-// constraint propagation and medium boards also need a contradiction probe.
+// Generate builds a unique board with eight edge clues at the requested level.
 func (game Game) Generate(opts gridy.GenerateOptions) (gridy.Puzzle, error) {
 	if err := opts.Level.Validate(); err != nil {
 		return gridy.Puzzle{}, err
 	}
 	var targetGivens, attempts int
-	var canDeduce func(board) bool
+	var keepRemoval func(board) bool
 	switch opts.Level {
 	case gridy.Easy:
-		targetGivens, attempts, canDeduce = easyGivens, easyAttempts, solvesByPropagation
+		targetGivens, attempts, keepRemoval = easyGivens, easyAttempts, solvesByPropagation
 	case gridy.Medium:
-		targetGivens, attempts, canDeduce = mediumGivens, mediumAttempts, solvesByProbes
+		targetGivens, attempts, keepRemoval = mediumGivens, mediumAttempts, solvesByProbes
+	case gridy.Hard, gridy.Expert:
+		targetGivens, attempts, keepRemoval = advancedGivens, advancedAttempts, hasUniqueSolution
 	default:
 		return gridy.Puzzle{}, fmt.Errorf("%w: %s for Tango", gridy.ErrUnsupportedLevel, opts.Level)
 	}
@@ -49,7 +52,7 @@ func (game Game) Generate(opts gridy.GenerateOptions) (gridy.Puzzle, error) {
 		remaining := GeneratedSize * GeneratedSize
 		for _, i := range rng.Perm(remaining) {
 			problem.cells[i] = either
-			if !canDeduce(problem) {
+			if !keepRemoval(problem) {
 				problem.cells[i] = answer.cells[i]
 				continue
 			}
@@ -58,9 +61,7 @@ func (game Game) Generate(opts gridy.GenerateOptions) (gridy.Puzzle, error) {
 				break
 			}
 		}
-		if remaining != targetGivens ||
-			(opts.Level == gridy.Medium && solvesByPropagation(problem)) ||
-			problem.search(2, nil, nil) != 1 {
+		if remaining != targetGivens || !matchesLevel(problem, opts.Level) || !hasUniqueSolution(problem) {
 			continue
 		}
 
@@ -89,33 +90,63 @@ func (game Game) Generate(opts gridy.GenerateOptions) (gridy.Puzzle, error) {
 	return gridy.Puzzle{}, fmt.Errorf("%w: level %s, seed %d, limit %d", ErrGeneration, opts.Level, opts.Seed, attempts)
 }
 
+func hasUniqueSolution(b board) bool {
+	return b.search(2, nil, nil) == 1
+}
+
+func matchesLevel(b board, level gridy.Level) bool {
+	switch level {
+	case gridy.Easy:
+		return solvesByPropagation(b)
+	case gridy.Medium:
+		return !solvesByPropagation(b) && solvesByProbes(b)
+	case gridy.Hard, gridy.Expert:
+		solved, _, nestedProbes := b.deduce(2)
+		return solved && (level == gridy.Hard && nestedProbes == 1 ||
+			level == gridy.Expert && nestedProbes >= 2)
+	default:
+		return false
+	}
+}
+
 func solvesByPropagation(b board) bool {
 	return b.propagate() && b.firstOpen() == -1
 }
 
 func solvesByProbes(b board) bool {
-	for b.propagate() {
-		if b.firstOpen() == -1 {
-			return true
-		}
-		if !b.forceByContradiction() {
-			return false
-		}
-	}
-	return false
+	solved, _, _ := b.deduce(1)
+	return solved
 }
 
-func (b *board) forceByContradiction() bool {
+func (b *board) deduce(depth int) (solved, possible bool, nestedProbes int) {
+	for {
+		if !b.propagate() {
+			return false, false, nestedProbes
+		}
+		if b.firstOpen() == -1 {
+			return true, true, nestedProbes
+		}
+		if depth >= 1 && b.forceByContradiction(0) {
+			continue
+		}
+		if depth < 2 || !b.forceByContradiction(1) {
+			return false, true, nestedProbes
+		}
+		nestedProbes++
+	}
+}
+
+func (b *board) forceByContradiction(depth int) bool {
 	for i, value := range b.cells[:b.size*b.size] {
 		if value != either {
 			continue
 		}
-		// Apply ordinary propagation under a single assumption. A dead
-		// end proves the opposing symbol without a recursive search.
+		// An impossible symbol proves its opposite. The trial uses one
+		// fewer level of nested probes than the current deduction.
 		for _, trial := range [2]domain{hollow, solid} {
 			candidate := *b
 			candidate.cells[i] = trial
-			if !candidate.propagate() {
+			if _, possible, _ := candidate.deduce(depth); !possible {
 				b.cells[i] = either &^ trial
 				return true
 			}

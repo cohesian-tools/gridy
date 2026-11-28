@@ -25,6 +25,7 @@ gridy solve --game tango --input - < tango.json > tango-solved.json
 
 The game defaults to `sudoku` and the generation level defaults to `easy`.
 Pass `--game queens` or `--game tango` when working with those puzzles.
+Use `--level easy`, `medium`, `hard`, or `expert` with any of the three games.
 If you omit `--seed`, Gridy chooses and records a signed 64-bit seed. Use the
 recorded value to replay generation. An explicit `--seed 0` is reproducible.
 
@@ -78,24 +79,28 @@ return gridy.EncodePuzzle(w, puzzle, game.Symbol)
 
 ## Difficulty and generation
 
-The public labels are `easy`, `medium`, `hard`, and `expert`. All three generators
-support `easy` and `medium`. Other known levels return
-`gridy.ErrUnsupportedLevel`. Unknown labels return `gridy.ErrLevel`.
+All three games support the four difficulty levels. Gridy verifies that the
+generated problem has one solution and rates it with deterministic deductions.
+For `hard`, the deduction pass stalls at the medium rules once and needs a
+stronger step to continue. For `expert`, it needs that stronger step at least
+twice. These ratings describe Gridy's deduction order. Unknown labels return
+`gridy.ErrLevel`. Generation returns an error if its attempt limit is reached.
 
 ### Sudoku
 
 An easy Sudoku has 40 clues and can be solved by repeatedly filling a cell
 with one possible digit. A medium Sudoku has 32 clues and needs at least one
 hidden single, where a digit has only one possible cell within a row, column,
-or box. Both are difficulty heuristics for Gridy.
+or box. Hard uses 27 clues and expert uses 25. At those levels, Gridy tests
+the candidate digits by applying singles after each assumption. When every
+other candidate leads to a contradiction, the surviving digit is forced.
 Solve and validate work on any standard Sudoku input.
 
 Generation uses a local PCG seeded with the supplied int64 and randomized
 backtracking to fill a board. It tries clue removals in a shuffled order, keeping
-a removal only when the solution count is one. It checks the naked-single rule
-before accepting an easy puzzle and checks for hidden singles on medium. The
-generator allows up to 32 attempts for easy and 256 for medium. Seeded output
-is reproducible for the same engine version and options.
+a removal only when the solution count is one. The generator allows up to 32
+attempts for easy, 256 for medium, and 1,024 each for hard and expert.
+Seeded output is reproducible for the same engine version and options.
 
 ### Queens
 
@@ -108,8 +113,10 @@ legal placement and grows one connected region from each position. It keeps
 layouts with a unique solution. On easy, repeatedly placing a queen in the
 only available cell of a row, column, or region completes the puzzle. Medium
 also requires eliminating cells that conflict with every possible queen
-placement in a row, column, or region. Generation uses a seeded local PCG
-and allows up to 1,024 layout attempts per call.
+placement in a row, column, or region. At hard and expert, Gridy tentatively
+places a queen and applies the medium rules until it can reject that cell
+through a contradiction. Generation uses a seeded local PCG and allows up to
+1,024 layout attempts for easy and medium, and 65,536 for hard and expert.
 
 ### Tango
 
@@ -123,8 +130,11 @@ The seeded generator builds 6×6 puzzles with four equal and four unequal
 clues. Easy uses six given cells and solves by repeatedly narrowing row and
 column patterns and applying edge clues. Medium uses four given cells and
 needs one or more contradiction probes. A probe tests a symbol in one cell
-with the usual deductions. A contradiction proves the other symbol. Generation
-checks uniqueness and allows up to 64 attempts for easy and 256 for medium.
+with the usual deductions. A contradiction proves the other symbol. Hard and
+expert use two given cells and require nested probes. Gridy tests an assumption
+using the full medium deductions, including their own probes, to prove a
+contradiction. The attempt limits are 64 for easy, 256 for medium, and 2,048
+for hard and expert.
 
 ## Development
 

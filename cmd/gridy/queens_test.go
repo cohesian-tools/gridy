@@ -53,7 +53,6 @@ func TestQueensCLIWorkflow(t *testing.T) {
 		want  string
 	}{
 		{[]string{"validate", "--game", "sudoku"}, problem.Bytes(), `input game "queens" does not match "sudoku"`},
-		{[]string{"generate", "--game", "queens", "--level", "hard"}, nil, "unsupported difficulty"},
 		{[]string{"validate", "--game", "queens"}, bytes.Replace(document, []byte("♛"), []byte("1"), 1), "does not match value"},
 	}
 	for _, tc := range tests {
